@@ -1,0 +1,19 @@
+FROM ruby:3.4
+
+ENV LANG=C.UTF-8 \
+    BUNDLE_JOBS=4 \
+    BUNDLE_RETRY=3
+
+RUN apt-get update -y && \
+    apt-get install -y --no-install-recommends build-essential && \
+    rm -rf /var/lib/apt/lists/*
+
+# 念のため公式 openai を排除
+RUN gem uninstall -aIx openai || true
+
+# ★ ruby-openai をインストール
+RUN gem install ruby-openai -v "~> 8.3.0"
+
+WORKDIR /work
+
+CMD ["irb"]
